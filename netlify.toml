@@ -1,0 +1,16 @@
+[build]
+  command = "npm run build"
+  publish = "dist"
+
+[functions]
+  node_bundler = "esbuild"
+
+# Daily care digest — runs 13:00 UTC = 8:00 AM Central (CDT).
+# Adjust the cron if you want a different time.
+[functions."daily-digest"]
+  schedule = "0 13 * * *"
+
+[[redirects]]
+  from = "/*"
+  to = "/index.html"
+  status = 200
